@@ -1661,6 +1661,155 @@ div.memdoc, div.memproto, h2.memtitle {
     border: none;
 }
 
+/*
+ code explainer
+ */
+
+doxygen-awesome-code-explainer {
+    position: absolute;
+    top: var(--spacing-medium);
+    right: var(--spacing-medium);
+    width: 24px;
+    height: 24px;
+    padding: 2px;
+    border-radius: var(--border-radius-small);
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+    z-index: 10;
+}
+
+.doxygen-awesome-fragment-wrapper:hover doxygen-awesome-code-explainer {
+    opacity: 0.7;
+}
+
+.doxygen-awesome-fragment-wrapper doxygen-awesome-code-explainer:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.doxygen-awesome-code-explanation-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 1000px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background-color: var(--page-background-color);
+    border: 1px solid var(--separator-color);
+    border-radius: var(--border-radius-medium);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    display: none;
+}
+
+.doxygen-awesome-code-explanation-panel.open {
+    display: block;
+}
+
+.doxygen-awesome-code-explanation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-medium) var(--spacing-large);
+    border-bottom: 1px solid var(--separator-color);
+    background-color: var(--fragment-background);
+    border-top-left-radius: var(--border-radius-medium);
+    border-top-right-radius: var(--border-radius-medium);
+}
+
+.doxygen-awesome-code-explanation-header h3 {
+    margin: 0;
+    font-size: var(--title-font-size);
+    font-weight: 500;
+}
+
+.doxygen-awesome-code-explanation-header button {
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    border: none;
+    background-color: transparent;
+    border-radius: var(--border-radius-small);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.doxygen-awesome-code-explanation-header button:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.doxygen-awesome-code-explanation-content {
+    padding: var(--spacing-large);
+}
+
+.doxygen-awesome-code-explanation-content .loading-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xlarge);
+    text-align: center;
+}
+
+.doxygen-awesome-code-explanation-content .loading-indicator svg {
+    width: 48px;
+    height: 48px;
+    margin-bottom: var(--spacing-medium);
+    animation: spin 1s linear infinite;
+}
+
+.doxygen-awesome-code-explanation-content .explanation-content,
+.doxygen-awesome-code-explanation-content .related-content {
+    margin-bottom: var(--spacing-xlarge);
+}
+
+.doxygen-awesome-code-explanation-content .related-content h4 {
+    margin-top: 0;
+    margin-bottom: var(--spacing-medium);
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.doxygen-awesome-code-explanation-content .related-content ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.doxygen-awesome-code-explanation-content .related-content li {
+    margin-bottom: var(--spacing-small);
+}
+
+.doxygen-awesome-code-explanation-content .related-content a {
+    color: var(--link-color);
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+
+.doxygen-awesome-code-explanation-content .related-content a:hover {
+    color: var(--primary-dark-color);
+    text-decoration: underline;
+}
+
+.doxygen-awesome-code-explanation-content .error {
+    color: var(--bug-color-dark);
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
 div.memdoc {
     padding: 0 var(--spacing-medium);
     background: var(--page-background-color);
